@@ -1,32 +1,104 @@
 ---
-import Base from "@layouts/Base.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import BlogPosts from "@components/BlogPosts.astro";
-import Lines from "@components/Lines.astro";
-import H1 from "@components/H1.astro";
-import Subtitle from "@components/Subtitle.astro";
-import Button from "@components/Button.astro";
-import Prelude from "@components/Prelude.astro";
-import { sortPosts } from "@lib/posts";
+import BaseHead from "../../components/BaseHead.astro";
+import Footer from "../../components/Footer.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import Header from "../../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
 
-import accents from "@config/accents.json";
-
-const posts = sortPosts(await getCollection("posts"));
-
-const title = "Blog";
-const accent = accents[title];
+const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Base title={title} accent={accent}>
-  <Lines>
-    <Prelude>len(posts)=={posts.length}</Prelude>
-    <Subtitle accent={accent}>ALL BLOG POSTS</Subtitle>
-    <Lines>
-      <H1> Blog </H1>
-    </Lines>
-    <Lines add={["mt-10", "px-4"]}>
-      <Button href="/blog/tags" accent={accent}>Filter by tag</Button>
-    </Lines>
-    <BlogPosts posts={posts} accent={accent} />
-  </Lines>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <style>
+      main {
+        width: 960px;
+      }
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul li {
+        width: calc(50% - 1rem);
+      }
+      ul li * {
+        text-decoration: none;
+        transition: 0.2s ease;
+      }
+      ul li:first-child {
+        width: 100%;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      ul li:first-child img {
+        width: 100%;
+      }
+      ul li:first-child .title {
+        font-size: 2.369rem;
+      }
+      ul li img {
+        margin-bottom: 0.5rem;
+        border-radius: 12px;
+      }
+      ul li a {
+        display: block;
+      }
+      .title {
+        margin: 0;
+        line-height: 1;
+      }
+      .date {
+        margin: 0;
+        color: var(--color-muted);
+      }
+      ul li a:hover h4,
+      ul li a:hover .date {
+        color: var(--color-foam);
+      }
+      @media (max-width: 720px) {
+        ul {
+          gap: 0.5em;
+        }
+        ul li {
+          width: 100%;
+          text-align: center;
+        }
+        ul li:first-child {
+          margin-bottom: 0;
+        }
+        ul li:first-child .title {
+          font-size: 1.563em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <section>
+        <ul>
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`}>
+                {post.data.heroImage && <Image width={720} height={360} src={post.data.heroImage} alt="" />}
+                <h4 class="title">{post.data.title}</h4>
+                <p class="date">
+                  <FormattedDate date={post.data.pubDate} />
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>

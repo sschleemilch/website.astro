@@ -1,71 +1,57 @@
 ---
-import { Image } from "astro:assets";
-import Base from "@layouts/Base.astro";
-import Lines from "@components/Lines.astro";
-import Prelude from "@components/Prelude.astro";
-import Button from "@components/Button.astro";
-import P from "@components/P.astro";
-import H1 from "@components/H1.astro";
-import H2 from "@components/H2.astro";
-import me from "@img/me.jpg";
-import accents from "@config/accents.json";
-import Subtitle from "@components/Subtitle.astro";
-
-const title = "About";
-const accent = accents[title];
-
-function calculateAge(birthDate: Date): number {
-  const today = new Date();
-  const birthYear = birthDate.getFullYear();
-  const currentYear = today.getFullYear();
-
-  let age = currentYear - birthYear;
-
-  const birthMonth = birthDate.getMonth();
-  const currentMonth = today.getMonth();
-  const birthDay = birthDate.getDate();
-  const currentDay = today.getDate();
-
-  if (currentMonth < birthMonth || (currentMonth === birthMonth && currentDay < birthDay)) {
-    age--;
-  }
-
-  return age;
-}
-
-const age = calculateAge(new Date("1989-09-04"));
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 ---
 
-<Base title={title} accent={accent}>
-  <Lines add={["pb-24"]}>
-    <Lines before={false}>
-      <H1>Hello, friend</H1>
-    </Lines>
-
-    <Lines add={["mt-12"]}>
-      <H2> Welcome to my corner! </H2>
-    </Lines>
-
-    <Prelude add={["mt-12"]}>portfolio::blog</Prelude>
-    <Lines>
-      <P add={["max-w-(--breakpoint-md)", "px-4"]}>
-        I am a passionate software enthusiast exploring the vast landscape of software and everything around. This space
-        serves as a blog, showcasing my interests and projects that I believe are worth sharing. Enjoy your stay.
-      </P>
-    </Lines>
-
-    <Prelude add={["mt-12"]}>age: {age}, Residency: Munich</Prelude>
-    <Lines>
-      <Lines before={false} add={["2xl:after:hidden"]}>
-        <Subtitle accent={accent}>Sebastian Schleemilch</Subtitle>
-      </Lines>
-      <div class="px-4 py-4">
-        <Image src={me} alt="Me" loading="eager" class="size-60" />
-      </div>
-    </Lines>
-    <Lines add={["mt-8", "mx-4", "flex", "gap-4"]}>
-      <Button href="/blog" accent={accent}>Blog</Button>
-      <Button href="/cv.pdf" accent={accent}>Resume</Button>
-    </Lines>
-  </Lines>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>🧑‍🚀 Hello, Astronaut!</h1>
+      <p>
+        Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template serves as
+        a lightweight, minimally-styled starting point for anyone looking to build a personal website, blog, or
+        portfolio with Astro.
+      </p>
+      <p>
+        This template comes with a few integrations already configured in your <code>astro.config.mjs</code> file. You
+        can customize your setup with <a href="https://astro.build/integrations">Astro Integrations</a> to add tools
+        like Tailwind, React, or Vue to your project.
+      </p>
+      <p>Here are a few ideas on how to get started with the template:</p>
+      <ul>
+        <li>
+          Edit this page in <code>src/pages/index.astro</code>
+        </li>
+        <li>
+          Edit the site header items in <code>src/components/Header.astro</code>
+        </li>
+        <li>
+          Add your name to the footer in <code>src/components/Footer.astro</code>
+        </li>
+        <li>
+          Check out the included blog posts in <code>src/content/blog/</code>
+        </li>
+        <li>
+          Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
+        </li>
+      </ul>
+      <p>
+        Have fun! If you get stuck, remember to <a href="https://docs.astro.build/">read the docs</a> or{" "}
+        <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
+      </p>
+      <p>
+        Looking for a blog template with a bit more personality? Check out{" "}
+        <a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{" "}
+        <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
+      </p>
+    </main>
+    <Footer />
+  </body>
+</html>
