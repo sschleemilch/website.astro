@@ -1,0 +1,74 @@
+---
+import { SITE_TITLE } from "../consts";
+import HeaderLink from "./HeaderLink.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<header>
+  <nav>
+    <div class="internal-links">
+      <HeaderLink href="/">Home</HeaderLink>
+      <HeaderLink href="/blog">Blog</HeaderLink>
+    </div>
+    <a class="brand" href="/" aria-label={SITE_TITLE}>
+        S
+    </a>
+    <button id="themeToggle" aria-label="Toggle theme">
+      <Icon id="sun" name="pixelarticons:sun" size="32" />
+      <Icon id="moon" name="pixelarticons:moon" size="32" />
+    </button>
+  </nav>
+</header>
+<style>
+  #themeToggle {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--color-text);
+  }
+  #sun {
+    display: var(--sun-display);
+  }
+  #moon {
+    display: var(--moon-display);
+  }
+
+  header {
+    margin: 0;
+    padding: 0 1em;
+    background: var(--color-base);
+    border-bottom: 1px solid var(--color-highlight-high);
+  }
+  nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 0;
+    border: 0;
+    font-family: var(--font-pixel);
+    font-size: 2.5em;
+  }
+  .brand img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 0;
+  }
+  nav a {
+    padding: 1em 0.5em;
+    border-bottom: 4px solid transparent;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  nav a.active {
+    text-decoration: none;
+    color: var(--color-foam);
+  }
+</style>

@@ -20,6 +20,7 @@ It starts with a terminal emulator. A terminal emulator is a GUI application tha
 Terminals go back a long way in computer history where there was a mainframe computer connected to multiple **terminals**.
 
 Today's tasks of the terminal emulator are roughly:
+
 - rendering text
 - handling fonts
 - rendering colors
@@ -35,7 +36,6 @@ However, some more feature-rich cross-platform emulators are:
 - [WezTerm](https://wezterm.org/index.html)
 - [iTerm2](https://iterm2.com/) (macOS)
 - [Alacritty](https://alacritty.org/)
-
 
 ## Shell
 
@@ -90,6 +90,7 @@ It includes the current working directory, the current Git branch and status as 
 the project programming language version, Python `venv` name etc.
 
 There are several frameworks out there to configure it and make it very fancy (and distracting) in no time. To name a few popular ones:
+
 - [starship.rs](https://starship.rs/), cross shell
 - [oh-my-posh](https://ohmyposh.dev/), cross shell
 - [powerlevel10k](https://github.com/romkatv/powerlevel10k), zsh only
@@ -224,6 +225,7 @@ Using TUIs greatly increases the usefulness of staying in the terminal.
 One big part of that is an **editor**.
 
 The most popular choices out there are:
+
 - [neovim](https://neovim.io/)
 - [helix](https://helix-editor.com/)
 - [vim](https://www.vim.org/)
@@ -264,10 +266,9 @@ Afterwards, we noticed we forgot to add some links so we type `fg` to get back w
 When done with everything, we close our editor and close the tab with `ctrl-d` which puts us into the tab of the dev server.
 We hit `ctrl-c` to stop the dev server followed by `ctrl-d` that kills the current tab and therefore the whole emulator.
 
-
 ## Final words
 
-The terminal isn't about memorizing hundreds of commands. 
+The terminal isn't about memorizing hundreds of commands.
 Between tab completion, shell history, fzf, aliases and modern shell suggestions, you often only need to remember fragments of commands.
 
 Once navigation, editing, version control, and project management all happen in the same environment,
