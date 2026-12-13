@@ -9,7 +9,7 @@ interface Props {
 const { accent, title } = Astro.props;
 
 const socials = [
-  { name: "Email", url: "mailto:contact.sschleemilch@posteo.net", icon: "email" },
+  { name: "Email", url: "mailto:contact.sschleemilch@posteo.net", icon: "mail" },
   { name: "GitHub", url: "https://github.com/sschleemilch", icon: "github" },
   { name: "LinkedIn", url: "https://de.linkedin.com/in/sschleemilch", icon: "linkedin" },
 ];
@@ -31,7 +31,7 @@ const socials = [
     {
       socials.map((item) => (
         <a href={item.url} aria-label={item.name} class="dark:hover:text-text dark:text-muted">
-          <Icon name={`mdi:${item.icon}`} />
+          <Icon name={`pixelarticons:${item.icon}`} />
         </a>
       ))
     }
