@@ -9,7 +9,7 @@ export default defineConfig({
     {
       provider: fontProviders.local(),
       name: "Timeless Sans",
-      cssVariable: "--font-timeless",
+      cssVariable: "--font-sans",
       options: {
         variants: [
           {

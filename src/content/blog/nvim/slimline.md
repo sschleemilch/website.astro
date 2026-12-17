@@ -15,9 +15,9 @@ Since the statusline is an essential part of the Neovim workflow, I started with
 This is how the final result looks like. More examples can be seen on the released public [slimline.nvim](https://github.com/sschleemilch/slimline.nvim) repository.
 While this is a plugin, I will show here how to write a custom neovim statusline from scratch.
 
-![s1](./img/slimline/s1.png)
-![s2](./img/slimline/s2.png)
-![s3](./img/slimline/s3.png)
+![s1](../img/slimline/s1.png)
+![s2](../img/slimline/s2.png)
+![s3](../img/slimline/s3.png)
 
 ## Every start is hard
 
