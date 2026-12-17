@@ -2,13 +2,11 @@
 title: Neovim statusline plugin
 pubDate: 2024-10-15
 tags:
-  - NEOVIM
+  - Neovim
 description: I will demonstrate how to write a Neovim statusline plugin from scratch.
   Components we will add are the mode, the progress in the file as well as the path and filename of
   the currently open buffer
 ---
-
-# How to write a custom neovim statusline
 
 I am using Neovim as my daily driver for quite some time.
 I also love customizing my tools to match exactly the look and feel I am looking for.

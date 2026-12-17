@@ -2,19 +2,17 @@
 title: Python uv
 pubDate: 2024-12-28
 tags:
-  - PYTHON
+  - Python
 description: "After the great success of ruff, astral made another gem: uv.
   I describe my personal reasons why I made the switch from poetry and the features
   I enjoy from uv."
 ---
 
-# The reasons I switched from [poetry](https://python-poetry.org/) to [uv](https://docs.astral.sh/uv/)
-
 [poetry](https://python-poetry.org/) is an amazing Python packaging and dependency management tool.
 I used it for every tool I wrote in private and at work.
 For writing tools I am also using a [cookiecutter](https://github.com/cookiecutter/cookiecutter) [template](https://github.com/sschleemilch/cookiecutter-python-cli).
 
-Those are the reasons I switched.
+Those are the reasons I switched to [uv](https://docs.astral.sh/uv/).
 
 ## Speeeeeed
 

@@ -5,6 +5,4 @@ The source of [https://sebastian-schleemilch.de](https://sebastian-schleemilch.d
 Tech stack and dependencies:
 
 - [Astro](https://astro.build/)
-- [TailwindCSS](https://tailwindcss.com/)
-- [Fontsource](https://fontsource.org/)
 - [Iconify](https://iconify.design/)

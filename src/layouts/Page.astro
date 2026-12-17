@@ -1,0 +1,56 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  flush?: boolean;
+}
+
+const { title, flush = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} />
+  </head>
+  <body>
+    <div class="container">
+      <Header />
+      <main class:list={[{ flush }]}>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style>
+  .container {
+    min-height: 100svh;
+    max-width: 80rem;
+    width: 100%;
+    margin-inline: auto;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    border-inline: 1px solid var(--color-highlight-med);
+  }
+
+  main {
+    border-block: 1px solid var(--color-highlight-med);
+  }
+
+  main.flush {
+    padding: 0;
+  }
+
+  @media (max-width: 80rem) {
+    .container {
+      border-inline: none;
+    }
+  }
+</style>

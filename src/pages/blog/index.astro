@@ -1,32 +1,178 @@
 ---
-import Base from "@layouts/Base.astro";
 import { getCollection } from "astro:content";
-import BlogPosts from "@components/BlogPosts.astro";
-import Lines from "@components/Lines.astro";
-import H1 from "@components/H1.astro";
-import Subtitle from "@components/Subtitle.astro";
-import Button from "@components/Button.astro";
-import Prelude from "@components/Prelude.astro";
-import { sortPosts } from "@lib/posts";
+import { Icon } from "astro-icon/components";
+import FormattedDate from "../../components/FormattedDate.astro";
+import Page from "../../layouts/Page.astro";
 
-import accents from "@config/accents.json";
-
-const posts = sortPosts(await getCollection("posts"));
-
-const title = "Blog";
-const accent = accents[title];
+const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Base title={title} accent={accent}>
-  <Lines>
-    <Prelude>len(posts)=={posts.length}</Prelude>
-    <Subtitle accent={accent}>ALL BLOG POSTS</Subtitle>
-    <Lines>
-      <H1> Blog </H1>
-    </Lines>
-    <Lines add={["mt-10", "px-4"]}>
-      <Button href="/blog/tags" accent={accent}>Filter by tag</Button>
-    </Lines>
-    <BlogPosts posts={posts} accent={accent} />
-  </Lines>
-</Base>
+<Page title="Posts" flush>
+  <ul class="grid">
+    {posts.map((post) => (
+      <li>
+        <a class="card" href={`/blog/${post.id}/`}>
+          <h2 class="title">{post.data.title}</h2>
+          <p class="description">{post.data.description}</p>
+          <p class="meta">
+            <FormattedDate date={post.data.pubDate} />
+            {post.data.tags.length > 0 && (
+              <>
+                <span aria-hidden="true">&middot;</span>
+                <span>{post.data.tags.join(", ")}</span>
+              </>
+            )}
+          </p>
+          <span class="cta">
+            Read the post
+            <Icon class="chevron" name="lucide:chevron-right" size="15" aria-hidden="true" />
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0 0 -1px;
+    padding: 0;
+    border-bottom: 1px solid var(--color-highlight-med);
+  }
+
+  li {
+    display: flex;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background-color 0.15s ease;
+  }
+
+  .card:hover {
+    color: var(--color-text);
+    background-color: var(--color-highlight-low);
+  }
+
+  .card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .title {
+    margin: 0 0 0.625rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .description {
+    margin: 0 0 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-subtle);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    padding-top: 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text);
+    transition: color 0.15s ease;
+  }
+
+  .chevron {
+    color: var(--color-muted);
+    transition:
+      transform 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .card:hover .cta,
+  .card:hover .chevron {
+    color: var(--color-accent);
+  }
+
+  .card:hover .chevron {
+    transform: translateX(2px);
+  }
+
+  @media (max-width: 640px) {
+    .card {
+      padding: 1.5rem 1em;
+    }
+
+    li:not(:last-child) {
+      border-bottom: 1px solid var(--color-highlight-med);
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li:not(:nth-child(2n)) {
+      border-right: 1px solid var(--color-highlight-med);
+    }
+
+    li {
+      border-bottom: 1px solid var(--color-highlight-med);
+    }
+
+    li:nth-child(2n + 1):nth-last-child(-n + 2),
+    li:nth-child(2n + 1):nth-last-child(-n + 2) ~ li {
+      border-bottom: none;
+    }
+  }
+
+  @media (min-width: 961px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    li:not(:nth-child(3n)) {
+      border-right: 1px solid var(--color-highlight-med);
+    }
+
+    li {
+      border-bottom: 1px solid var(--color-highlight-med);
+    }
+
+    li:nth-child(3n + 1):nth-last-child(-n + 3),
+    li:nth-child(3n + 1):nth-last-child(-n + 3) ~ li {
+      border-bottom: none;
+    }
+  }
+</style>
