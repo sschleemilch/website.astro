@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   viewBox="0 0 67.963341 134.78345"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg"
+   stroke="currentColor"
+   fill="none"
+   stroke-linecap="round"
+   stroke-linejoin="round"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <g
+     transform="translate(-211.50585,-112.13585)">
+    <path
+       d="m 261.85336,151.18111 -49.09751,-28.34646 v 56.69291 l 32.73167,18.89764 v 18.89764 L 212.75585,198.4252 v 18.89764 l 49.09751,28.34646 v -56.69292 l -32.73167,-18.89764 v -18.89763 l 32.73167,18.89763 z"
+       id="path1" />
+    <path
+       d="m 261.85336,151.18111 16.36583,-9.44882 -49.0975,-28.34646 -16.36584,9.44882"
+       id="path2" />
+    <path
+       d="m 261.85336,170.07874 16.36583,-9.44881 v -18.89764"
+       id="path3" />
+    <path
+       d="m 261.85336,170.07874 16.36583,9.44882 -16.36583,9.44882"
+       id="path4" />
+    <path
+       d="m 278.21919,179.52756 v 56.69292 l -16.36583,9.44882"
+       id="path5" />
+    <path
+       d="m 229.12169,170.07874 16.36583,-9.44881"
+       id="path6" />
+    <path
+       d="m 212.75585,198.4252 16.36584,-9.44882"
+       id="path7" />
+  </g>
+</svg>

@@ -2,12 +2,10 @@
 title: Neovim configuration with vim.pack
 pubDate: 2025-11-29
 tags:
-  - NEOVIM
+  - Neovim
 description: "Writing a minimal Neovim configuration from scratch
   using nvim's (version > 0.12.0) built in package manager `vim.pack`"
 ---
-
-# Minimal Neovim configuration layout using `vim.pack`
 
 I have tried quite some different things since I have been starting to use Neovim full-time.
 From full-blown distros like [lazyvim](https://www.lazyvim.org/) to starter templates like [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).

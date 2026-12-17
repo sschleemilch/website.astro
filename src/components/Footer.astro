@@ -1,45 +1,141 @@
 ---
 import { Icon } from "astro-icon/components";
-
-interface Props {
-  accent: string;
-  title: string;
-}
-
-const { accent, title } = Astro.props;
+const today = new Date();
 
 const socials = [
-  { name: "Email", url: "mailto:contact.sschleemilch@posteo.net", icon: "mail" },
-  { name: "GitHub", url: "https://github.com/sschleemilch", icon: "github" },
-  { name: "LinkedIn", url: "https://de.linkedin.com/in/sschleemilch", icon: "linkedin" },
+  {
+    label: "Email",
+    href: "mailto:contact.sschleemilch@posteo.net",
+    icon: "lucide:mail",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/sschleemilch",
+    icon: "lucide:github",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://de.linkedin.com/in/sschleemilch",
+    icon: "lucide:linkedin",
+  },
 ];
 ---
 
-<div class="flex items-stretch font-pixel text-sm select-none dark:bg-surface">
-  <a
-    href="/"
-    aria-label="Home"
-    class:list={[`dark:bg-${accent}`, "dark:text-base", "text-xl px-3 py-1 font-black uppercase hover:brightness-110"]}
-  >
-    S
-  </a>
-  <span class="hidden items-center px-3 py-2 dark:text-subtle tracking-wide sm:flex">
-    ~/{title}
-  </span>
-  <span class="hidden sm:block flex-1 dark:bg-surface"></span>
-  <span class="flex items-center gap-3 px-3 py-2 dark:text-muted text-xl max-sm:flex-1">
-    {
-      socials.map((item) => (
-        <a href={item.url} aria-label={item.name} class="dark:hover:text-text dark:text-muted">
-          <Icon name={`pixelarticons:${item.icon}`} />
-        </a>
-      ))
+<footer>
+  <div class="content">
+    <span class="copyright">&copy; {today.getFullYear()} S. Schleemilch</span>
+    <div class="actions">
+      <div class="social-links">
+        {socials.map(({ label, href, icon }) => (
+          <a
+            href={href}
+            aria-label={label}
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          >
+            <Icon name={icon} size="20" />
+          </a>
+        ))}
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="themeToggle" type="button" aria-label="Toggle theme">
+        <Icon id="sun" name="lucide:sun" size="20" />
+        <Icon id="moon" name="lucide:moon" size="20" />
+      </button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 1.75rem 1em;
+    color: var(--color-muted);
+  }
+
+  a {
+    color: var(--color-muted);
+    transition: color 0.15s ease;
+  }
+  a:hover {
+    color: var(--color-text);
+  }
+
+  .content {
+    --gap: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .actions,
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+  }
+
+  .copyright,
+  .legal a {
+    white-space: nowrap;
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  #themeToggle:hover {
+    color: var(--color-text);
+  }
+
+  .divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 1.125rem;
+    background-color: var(--color-highlight-med);
+  }
+
+  #themeToggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--color-muted);
+    transition: color 0.15s ease;
+  }
+
+  #themeToggle:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  #sun {
+    display: var(--sun-display);
+  }
+
+  #moon {
+    display: var(--moon-display);
+  }
+
+  @media (max-width: 640px) {
+    footer {
+      padding: 1.5rem 1em;
     }
-  </span>
-  <a
-    href="/impressum"
-    class="flex items-center font-black px-3 py-2 dark:bg-hlm dark:text-subtle uppercase hover:dark:text-text"
-  >
-    LEGAL NOTICE
-  </a>
-</div>
+
+    .content {
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .actions {
+      order: -1;
+    }
+  }
+</style>

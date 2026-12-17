@@ -1,24 +1,45 @@
 ---
+import { Icon } from "astro-icon/components";
+
 interface Props {
   href: string;
-  accent: string;
 }
 
-const { href, accent } = Astro.props;
+const { href } = Astro.props;
 ---
 
-<a
-  href={href}
-  class:list={[
-    "relative inline-flex items-center justify-center px-3 py-2 font-pixel uppercase",
-    `dark:text-${accent}`,
-    `dark:hover:bg-${accent}`,
-    "dark:hover:text-base",
-  ]}
->
-  <span class="pointer-events-none absolute top-0 left-[2px] right-[2px] h-[2px] bg-current"></span>
-  <span class="pointer-events-none absolute bottom-0 left-[2px] right-[2px] h-[2px] bg-current"></span>
-  <span class="pointer-events-none absolute left-0 top-[2px] bottom-[2px] w-[2px] bg-current"></span>
-  <span class="pointer-events-none absolute right-0 top-[2px] bottom-[2px] w-[2px] bg-current"></span>
+<a href={href}>
   <slot />
+  <Icon class="chevron" name="lucide:chevron-right" size="14" aria-hidden="true" />
 </a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.35rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    background-color: var(--color-text);
+    color: var(--color-base);
+    transition: background-color 0.15s ease;
+  }
+
+  a:hover {
+    background-color: color-mix(in srgb, var(--color-text) 86%, var(--color-base));
+    color: var(--color-base);
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+
+  a:hover .chevron {
+    transform: translateX(2px);
+  }
+</style>

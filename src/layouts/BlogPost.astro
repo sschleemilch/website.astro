@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "../components/FormattedDate.astro";
+import Page from "./Page.astro";
+
+type Props = CollectionEntry<"blog">["data"];
+
+const { title, pubDate, updatedDate } = Astro.props;
+---
+
+<Page title={title}>
+  <style>
+    .title {
+      margin-bottom: 1em;
+      padding: 1em 0;
+      text-align: center;
+      line-height: 1;
+    }
+    .date {
+      margin-bottom: 0.5em;
+      color: var(--color-muted);
+    }
+    .last-updated-on {
+      font-style: italic;
+    }
+  </style>
+
+  <article>
+    <div class="title">
+      <div class="date">
+        <FormattedDate date={pubDate} />
+        {updatedDate && (
+          <div class="last-updated-on">
+            Last updated on <FormattedDate date={updatedDate} />
+          </div>
+        )}
+      </div>
+      <h1>{title}</h1>
+    </div>
+    <slot />
+  </article>
+</Page>

@@ -2,11 +2,9 @@
 title: SOPS and age for k8s secrets
 pubDate: 2026-08-25
 tags:
-  - TOOLS
+  - Tools
 description: A simple setup using SOPS and age for committed kubernetes secrets
 ---
-
-# SOPS, age and Kubernetes
 
 In small non-production Kubernetes setups I did not commit the Kubernetes `kind: Secret` entries.
 This has bothered me because I wanted the manifests to be available when migrating a cluster or recovering
