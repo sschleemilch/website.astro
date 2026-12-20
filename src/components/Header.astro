@@ -17,7 +17,7 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
     </a>
     <nav aria-label="Main">
       <button id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-        <Icon class="icon-menu" name="lucide:menu" size="24" />
+        <Icon class="icon-menu" name="lucide:grid-lines-horizontal" size="24" />
         <Icon class="icon-close" name="lucide:x" size="24" />
       </button>
       <ul id="nav-links">
@@ -34,19 +34,19 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
 </header>
 
 <script>
-  document.addEventListener("click", (e) => {
-    const target = e.target;
-    if (!(target instanceof Element)) return;
-    const toggle = document.querySelector("#menuToggle");
-    if (!toggle) return;
+  const closeMenu = () => {
+    document.querySelector("#menuToggle")?.setAttribute("aria-expanded", "false");
+  };
 
-    if (target.closest("#menuToggle")) {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-    } else if (target.closest("#nav-links a") || target.closest("header .brand")) {
-      toggle.setAttribute("aria-expanded", "false");
-    }
+  document.addEventListener("click", (e) => {
+    if (!(e.target instanceof Element)) return;
+    const toggle = e.target.closest("#menuToggle");
+    if (!toggle) return;
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
   });
+
+  window.addEventListener("pagehide", closeMenu);
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
@@ -58,9 +58,7 @@ const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.s
   });
 
   matchMedia("(min-width: 641px)").addEventListener("change", (e) => {
-    if (e.matches) {
-      document.querySelector("#menuToggle")?.setAttribute("aria-expanded", "false");
-    }
+    if (e.matches) closeMenu();
   });
 </script>
 
