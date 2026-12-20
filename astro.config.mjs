@@ -1,24 +1,10 @@
 import sitemap from "@astrojs/sitemap";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://sebastian-schleemilch.de",
-  fonts: [
-    {
-      provider: fontProviders.local(),
-      name: "Timeless Sans",
-      cssVariable: "--font-sans",
-      options: {
-        variants: [
-          {
-            src: ["./src/assets/fonts/TimelessSansVF.ttf"],
-          },
-        ],
-      },
-    },
-  ],
   markdown: {
     shikiConfig: {
       themes: {

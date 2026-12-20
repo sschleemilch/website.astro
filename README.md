@@ -6,3 +6,4 @@ Tech stack and dependencies:
 
 - [Astro](https://astro.build/)
 - [Iconify](https://iconify.design/)
+- [Fontsource](https://fontsource.org/)

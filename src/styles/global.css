@@ -43,8 +43,12 @@
   caret-color: transparent;
 }
 
+html {
+  scroll-padding-top: 5rem;
+}
+
 body {
-  font-family: var(--font-sans);
+  font-family: "Geist Variable", sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: clamp(1rem, 0.96rem + 0.14vw, 1.125rem);
@@ -101,6 +105,7 @@ code {
   padding: 2px 5px;
   background-color: var(--color-surface);
   font-size: 0.9em;
+  font-family: "Geist Mono Variable", monospace;
 }
 
 pre.astro-code {
