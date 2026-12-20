@@ -16,7 +16,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
-    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/lucide": "^1.2.168",
     "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "sharp": "^0.35.6"
